@@ -72,6 +72,14 @@
             box-shadow: 0 1px 0 #1d4ed8, 0 3px 8px rgba(29, 78, 216, 0.25);
         }
 
+        .btn-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 5px 0 #b45309, 0 8px 16px rgba(180, 83, 9, 0.25);
+        }
+        .btn-amber:active {
+            box-shadow: 0 1px 0 #b45309, 0 3px 8px rgba(180, 83, 9, 0.25);
+        }
+
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-8px); }
@@ -100,7 +108,7 @@
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
@@ -114,89 +122,105 @@
     <!-- ========================================== -->
     <!-- 1. TAMPILAN BERANDA (HOME SCREEN)          -->
     <!-- ========================================== -->
-    <div id="homeScreen" class="fixed inset-0 z-30 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-card animate-pop w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white/80 text-center my-auto">
+    <div id="homeScreen" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card animate-pop w-full max-w-md rounded-3xl p-5 sm:p-7 shadow-2xl border-4 border-white/80 text-center my-auto">
             
             <!-- Ikon Menara & Judul -->
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-lg mb-3 animate-float border-2 border-white">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 shadow-lg mb-2 animate-float border-2 border-white">
                 <span class="text-3xl" role="img" aria-label="Menara">🏗️</span>
             </div>
             <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 tracking-tight leading-tight">
                 Menara <span class="text-blue-600">Matematika</span>
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base font-semibold mt-1">
+            <p class="text-slate-600 text-xs sm:text-sm font-semibold mt-1">
                 Susun balok setinggi mungkin dengan menjawab soal!
             </p>
 
+            <!-- Input Identitas Siswa (untuk Papan Peringkat) -->
+            <div class="mt-4 grid grid-cols-3 gap-2 text-left">
+                <div class="col-span-2">
+                    <label for="playerNameInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 ml-1">Nama Siswa</label>
+                    <input type="text" id="playerNameInput" maxlength="25" placeholder="Contoh: Budi"
+                        class="w-full bg-white border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none rounded-xl px-3 py-2 text-sm font-bold text-slate-800 transition-all" />
+                </div>
+                <div class="col-span-1">
+                    <label for="playerClassInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 ml-1">Kelas</label>
+                    <input type="text" id="playerClassInput" maxlength="10" placeholder="3A"
+                        class="w-full bg-white border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none rounded-xl px-3 py-2 text-sm font-bold text-slate-800 text-center transition-all" />
+                </div>
+            </div>
+
             <!-- Kartu Rekor Tertinggi (dalam Meter) -->
-            <div class="mt-5 bg-gradient-to-r from-amber-50 to-yellow-100 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
-                <div class="flex items-center gap-3 text-left">
-                    <div class="w-11 h-11 rounded-xl bg-amber-400/30 flex items-center justify-center text-2xl">
+            <div class="mt-3.5 bg-gradient-to-r from-amber-50 to-yellow-100 border-2 border-amber-300 rounded-2xl p-3 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-2.5 text-left">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400/30 flex items-center justify-center text-xl">
                         🏆
                     </div>
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Rekor Tertinggi Kamu</p>
-                        <p class="text-2xl font-display font-bold text-amber-900 leading-none mt-0.5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Rekor Kamu</p>
+                        <p class="text-xl font-display font-bold text-amber-900 leading-none mt-0.5">
                             <span id="homeBestScore">0</span> Meter
                         </p>
                     </div>
                 </div>
                 <div class="text-right">
-                    <span class="inline-block bg-white/80 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full border border-amber-200">
+                    <span class="inline-block bg-white/80 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-200">
                         1 Balok = 1 m
                     </span>
-                    <p id="homeLastScore" class="text-xs text-amber-700 font-semibold mt-1 hidden">
+                    <p id="homeLastScore" class="text-[11px] text-amber-700 font-semibold mt-1 hidden">
                         Terakhir: <span>0</span> m
                     </p>
                 </div>
             </div>
 
             <!-- Pilihan Mode Soal Matematika -->
-            <div class="mt-5 text-left">
-                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2 text-center">
+            <div class="mt-4 text-left">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 text-center">
                     Pilih Jenis Soal:
                 </p>
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectMode('add')" id="mode-add"
-                        class="mode-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-                        <span class="text-lg">➕</span>
+                        class="mode-btn py-2 px-2 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                        <span class="text-base">➕</span>
                         <span>Tambah</span>
                     </button>
                     <button type="button" onclick="selectMode('mul')" id="mode-mul"
-                        class="mode-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-                        <span class="text-lg">✖️</span>
+                        class="mode-btn py-2 px-2 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                        <span class="text-base">✖️</span>
                         <span>Kali</span>
                     </button>
                     <button type="button" onclick="selectMode('mix')" id="mode-mix"
-                        class="mode-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-                        <span class="text-lg">🎲</span>
+                        class="mode-btn py-2 px-2 rounded-2xl border-2 font-bold text-xs sm:text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+                        <span class="text-base">🎲</span>
                         <span>Campur</span>
                     </button>
                 </div>
             </div>
 
             <!-- Panduan Singkat & Ramah Anak -->
-            <div class="mt-5 bg-sky-50/90 border border-sky-200 rounded-2xl p-3.5 text-left space-y-2 text-xs sm:text-sm text-slate-700">
-                <div class="flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">✅</span>
-                    <p>Ketik jawaban lalu tekan <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded-md font-bold text-slate-800 shadow-sm text-xs">Enter</kbd> <strong>tepat saat balok sejajar</strong> di atas menara.</p>
+            <div class="mt-4 bg-sky-50/90 border border-sky-200 rounded-2xl p-3 text-left space-y-1.5 text-xs text-slate-700">
+                <div class="flex items-start gap-2">
+                    <span class="text-sm leading-none mt-0.5">✅</span>
+                    <p>Ketik jawaban lalu tekan <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-slate-800 text-[11px]">Enter</kbd> <strong>saat balok sejajar</strong> di atas menara.</p>
                 </div>
-                <div class="flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">⏱️</span>
-                    <p>Jawab setiap soal dalam waktu <strong>10 detik</strong> sebelum waktu habis!</p>
-                </div>
-                <div class="flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">✂️</span>
-                    <p>Bagian balok yang <strong>kelewat/menggantung</strong>, jawaban salah, atau waktu habis akan langsung <strong>terpotong mengecil</strong>!</p>
+                <div class="flex items-start gap-2">
+                    <span class="text-sm leading-none mt-0.5">⏱️</span>
+                    <p>Jawab tiap soal dalam <strong>10 detik</strong>. Bagian kelewat, salah, atau habis waktu akan <strong>terpotong</strong>!</p>
                 </div>
             </div>
 
-            <!-- Tombol Mulai Main -->
-            <button type="button" id="startBtn" onclick="startGame()"
-                class="btn-3d btn-green w-full mt-6 py-4 rounded-2xl text-white font-display font-bold text-xl tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-                <span>MULAI MAIN</span>
-                <span class="text-2xl">🚀</span>
-            </button>
+            <!-- Tombol Mulai Main & Papan Peringkat -->
+            <div class="mt-4 flex flex-col gap-2.5">
+                <button type="button" id="startBtn" onclick="startGame()"
+                    class="btn-3d btn-green w-full py-3.5 rounded-2xl text-white font-display font-bold text-xl tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                    <span>MULAI MAIN</span>
+                    <span class="text-2xl">🚀</span>
+                </button>
+                <button type="button" onclick="openLeaderboard()"
+                    class="btn-3d btn-amber w-full py-2.5 rounded-2xl text-white font-display font-bold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🏆 Papan Peringkat Sekolah</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -248,7 +272,7 @@
             </div>
         </div>
 
-        <!-- Notifikasi Umpan Balik Melayang (Benar / Salah / Rekor Baru) -->
+        <!-- Notifikasi Umpan Balik Melayang -->
         <div class="flex justify-center my-auto pointer-events-none">
             <div id="feedbackBanner" class="opacity-0 transform scale-90 transition-all duration-200 px-5 py-2 rounded-full font-display font-bold text-base sm:text-lg shadow-lg border-2 border-white">
                 Hebat! +1 Meter ✨
@@ -301,59 +325,107 @@
     <!-- 3. LAYAR GAME OVER                         -->
     <!-- ========================================== -->
     <div id="gameOverScreen" class="fixed inset-0 z-30 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-        <div class="glass-card animate-pop w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white text-center">
+        <div class="glass-card animate-pop w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border-4 border-white text-center">
             
-            <!-- Lencana Rekor Baru (muncul jika memecahkan rekor) -->
-            <div id="newRecordBadge" class="hidden mb-3">
+            <!-- Lencana Rekor Baru -->
+            <div id="newRecordBadge" class="hidden mb-2">
                 <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full shadow-md animate-bounce">
                     🌟 REKOR BARU! 🌟
                 </span>
             </div>
 
-            <div class="text-5xl mb-2" id="gameOverEmoji">🏗️</div>
+            <div class="text-5xl mb-1" id="gameOverEmoji">🏗️</div>
             <h2 class="font-display font-bold text-3xl text-slate-800">Permainan Selesai!</h2>
             <p class="text-slate-600 text-sm font-semibold mt-1" id="gameOverReason">
                 Balok sudah terlalu kecil untuk disusun.
             </p>
 
             <!-- Ringkasan Skor -->
-            <div class="mt-5 grid grid-cols-2 gap-3">
-                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3.5">
+            <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3">
                     <p class="text-xs font-extrabold uppercase text-blue-600">Tinggi Menara</p>
-                    <p class="font-display font-bold text-3xl text-blue-800 mt-1">
+                    <p class="font-display font-bold text-3xl text-blue-800 mt-0.5">
                         <span id="finalHeight">0</span> <span class="text-base">m</span>
                     </p>
                 </div>
-                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
                     <p class="text-xs font-extrabold uppercase text-amber-600">Rekor Terbaik</p>
-                    <p class="font-display font-bold text-3xl text-amber-800 mt-1">
+                    <p class="font-display font-bold text-3xl text-amber-800 mt-0.5">
                         <span id="finalBest">0</span> <span class="text-base">m</span>
                     </p>
                 </div>
             </div>
 
             <!-- Statistik Tambahan -->
-            <div class="mt-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 flex items-center justify-around text-xs sm:text-sm font-bold text-slate-600">
+            <div class="mt-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2 flex items-center justify-around text-xs sm:text-sm font-bold text-slate-600">
                 <span>✅ Benar: <strong id="statCorrect" class="text-emerald-600">0</strong></span>
                 <span class="text-slate-300">|</span>
                 <span>🎯 Akurasi: <strong id="statAccuracy" class="text-blue-600">100%</strong></span>
             </div>
 
+            <!-- Status Penyimpanan ke Google Sheets -->
+            <p id="saveStatusText" class="mt-2.5 text-xs font-bold text-slate-500 min-h-[18px]"></p>
+
             <!-- Tombol Aksi -->
-            <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                <button type="button" onclick="startGame()"
-                    class="btn-3d btn-green flex-1 py-3.5 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
-                    🔄 Main Lagi
+            <div class="mt-4 flex flex-col gap-2.5">
+                <div class="flex gap-2.5">
+                    <button type="button" onclick="startGame()"
+                        class="btn-3d btn-green flex-1 py-3 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
+                        🔄 Main Lagi
+                    </button>
+                    <button type="button" onclick="goHome()"
+                        class="btn-3d btn-blue w-32 py-3 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
+                        🏠 Beranda
+                    </button>
+                </div>
+                <button type="button" onclick="openLeaderboard()"
+                    class="btn-3d btn-amber w-full py-2.5 rounded-2xl text-white font-display font-bold text-base cursor-pointer">
+                    🏆 Lihat Papan Peringkat
                 </button>
-                <button type="button" onclick="goHome()"
-                    class="btn-3d btn-blue sm:w-36 py-3.5 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
-                    🏠 Beranda
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. MODAL PAPAN PERINGKAT (LEADERBOARD)     -->
+    <!-- ========================================== -->
+    <div id="leaderboardModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="glass-card animate-pop w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-white flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🏆</span>
+                    <h2 class="font-display font-bold text-2xl text-slate-800">Papan Peringkat</h2>
+                </div>
+                <button type="button" onclick="closeLeaderboard()"
+                    class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div id="leaderboardContent" class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[180px]">
+                <!-- Daftar peringkat akan diisi lewat JavaScript -->
+            </div>
+
+            <div class="mt-4 flex gap-2">
+                <button type="button" onclick="loadLeaderboard()"
+                    class="btn-3d btn-blue flex-1 py-2.5 rounded-2xl text-white font-display font-bold text-sm cursor-pointer">
+                    🔄 Muat Ulang
+                </button>
+                <button type="button" onclick="closeLeaderboard()"
+                    class="py-2.5 px-5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-display font-bold text-sm cursor-pointer">
+                    Tutup
                 </button>
             </div>
         </div>
     </div>
 
     <script>
+        /* =====================================================================
+           KONFIGURASI GOOGLE APPS SCRIPT (DATABASE GOOGLE SHEETS)
+           URL Web App Apps Script sudah terpasang dan siap digunakan!
+           ===================================================================== */
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHN5WbckAPrmocDPAZFcxCHSNRtyvawg3nMLbQW2Xj1lak_PVZ2vWWqz7h4Y9UTZld/exec';
+
         /* =====================================================================
            MENARA MATEMATIKA - GAME EDUKASI SD
            Logika Game, Canvas Animasi, Generator Soal & Efek Suara Web Audio
@@ -362,6 +434,8 @@
         // --- Konstanta & Penyimpanan Rekor ---
         const STORAGE_KEY_BEST = 'menara_matematika_best_meters_v1';
         const STORAGE_KEY_LAST = 'menara_matematika_last_meters_v1';
+        const STORAGE_KEY_NAME = 'menara_matematika_player_name_v1';
+        const STORAGE_KEY_CLASS = 'menara_matematika_player_class_v1';
 
         const BLOCK_HEIGHT = 42;            // Tinggi 1 balok (= 1 Meter) dalam piksel
         const INITIAL_BLOCK_RATIO = 0.42;   // Lebar awal balok relatif terhadap layar
@@ -370,16 +444,15 @@
         const PERFECT_TOLERANCE = 6;        // Toleransi pas sempurna dalam piksel
         const QUESTION_TIME_LIMIT = 10;     // Batas waktu menjawab per soal (dalam detik)
 
-        // Palet warna ceria khas balok mainan anak SD
         const BLOCK_PALETTE = [
-            { main: '#f87171', light: '#fca5a5', dark: '#dc2626' }, // Merah
-            { main: '#fb923c', light: '#fdba74', dark: '#ea580c' }, // Oranye
-            { main: '#fbbf24', light: '#fde047', dark: '#d97706' }, // Kuning
-            { main: '#4ade80', light: '#86efac', dark: '#16a34a' }, // Hijau
-            { main: '#38bdf8', light: '#7dd3fc', dark: '#0284c7' }, // Biru Langit
-            { main: '#818cf8', light: '#a5b4fc', dark: '#4f46e5' }, // Indigo
-            { main: '#e879f9', light: '#f0abfc', dark: '#c026d3' }, // Ungu Ceria
-            { main: '#f472b6', light: '#f9a8d4', dark: '#db2777' }  // Pink
+            { main: '#f87171', light: '#fca5a5', dark: '#dc2626' },
+            { main: '#fb923c', light: '#fdba74', dark: '#ea580c' },
+            { main: '#fbbf24', light: '#fde047', dark: '#d97706' },
+            { main: '#4ade80', light: '#86efac', dark: '#16a34a' },
+            { main: '#38bdf8', light: '#7dd3fc', dark: '#0284c7' },
+            { main: '#818cf8', light: '#a5b4fc', dark: '#4f46e5' },
+            { main: '#e879f9', light: '#f0abfc', dark: '#c026d3' },
+            { main: '#f472b6', light: '#f9a8d4', dark: '#db2777' }
         ];
 
         // --- Referensi Elemen DOM ---
@@ -389,7 +462,11 @@
         const homeScreen = document.getElementById('homeScreen');
         const gameHud = document.getElementById('gameHud');
         const gameOverScreen = document.getElementById('gameOverScreen');
+        const leaderboardModal = document.getElementById('leaderboardModal');
+        const leaderboardContent = document.getElementById('leaderboardContent');
 
+        const playerNameInput = document.getElementById('playerNameInput');
+        const playerClassInput = document.getElementById('playerClassInput');
         const homeBestScoreEl = document.getElementById('homeBestScore');
         const homeLastScoreEl = document.getElementById('homeLastScore');
         const hudHeightEl = document.getElementById('hudHeight');
@@ -412,6 +489,7 @@
         const finalBestEl = document.getElementById('finalBest');
         const statCorrectEl = document.getElementById('statCorrect');
         const statAccuracyEl = document.getElementById('statAccuracy');
+        const saveStatusText = document.getElementById('saveStatusText');
 
         // --- Status Global Game ---
         let gameState = 'HOME'; // 'HOME' | 'PLAYING' | 'GAMEOVER'
@@ -428,13 +506,11 @@
         let correctAnswers = 0;
         let correctStreak = 0;
 
-        // Soal matematika aktif
         let currentQuestion = { text: '2 + 3 = ?', answer: 5 };
         let questionTimeLeft = QUESTION_TIME_LIMIT;
         let lastTimerSecond = QUESTION_TIME_LIMIT;
         let feedbackTimeout = null;
 
-        // Variabel Dunia Canvas & Kamera
         let canvasW = window.innerWidth;
         let canvasH = window.innerHeight;
         let baseBlockWidth = 220;
@@ -454,7 +530,164 @@
         let lastTimestamp = 0;
 
         /* =====================================================================
-           AUDIO SINTETIS (WEB AUDIO API) - TANPA FILE EKSTERNAL
+           INTEGRASI GOOGLE SHEETS (APPS SCRIPT)
+           ===================================================================== */
+        function isAppsScriptConfigured() {
+            return APPS_SCRIPT_URL &&
+                   APPS_SCRIPT_URL.startsWith('https://script.google.com/') &&
+                   !APPS_SCRIPT_URL.includes('TEMPEL_URL');
+        }
+
+        function getModeLabel(mode) {
+            if (mode === 'add') return 'Tambah';
+            if (mode === 'mul') return 'Kali';
+            return 'Campur';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function saveScoreToGoogleSheets(tinggi, akurasi) {
+            if (!isAppsScriptConfigured()) {
+                saveStatusText.textContent = 'ℹ️ Database belum dihubungkan (skor disimpan lokal di perangkat ini).';
+                saveStatusText.className = 'mt-2.5 text-xs font-bold text-slate-400 min-h-[18px]';
+                return;
+            }
+
+            if (tinggi <= 0) {
+                saveStatusText.textContent = 'Susun minimal 1 meter agar skor tercatat di papan peringkat!';
+                saveStatusText.className = 'mt-2.5 text-xs font-bold text-slate-500 min-h-[18px]';
+                return;
+            }
+
+            const nama = (playerNameInput.value.trim() || 'Siswa Hebat').substring(0, 25);
+            const kelas = (playerClassInput.value.trim() || '-').substring(0, 10);
+
+            saveStatusText.textContent = '⏳ Menyimpan skor ke database sekolah...';
+            saveStatusText.className = 'mt-2.5 text-xs font-bold text-blue-600 min-h-[18px]';
+
+            try {
+                const payload = {
+                    nama: nama,
+                    kelas: kelas,
+                    tinggi: tinggi,
+                    akurasi: akurasi,
+                    mode: getModeLabel(mathMode)
+                };
+
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.status === 'success') {
+                    saveStatusText.textContent = `✅ Skor ${nama} (${tinggi}m) tersimpan di Papan Peringkat!`;
+                    saveStatusText.className = 'mt-2.5 text-xs font-bold text-emerald-600 min-h-[18px]';
+                } else {
+                    throw new Error(result.message || 'Gagal menyimpan');
+                }
+            } catch (err) {
+                saveStatusText.textContent = '⚠️ Gagal terhubung ke server, skor tetap tersimpan di perangkat ini.';
+                saveStatusText.className = 'mt-2.5 text-xs font-bold text-amber-600 min-h-[18px]';
+            }
+        }
+
+        function openLeaderboard() {
+            leaderboardModal.classList.remove('hidden');
+            leaderboardModal.classList.add('flex');
+            loadLeaderboard();
+        }
+
+        function closeLeaderboard() {
+            leaderboardModal.classList.add('hidden');
+            leaderboardModal.classList.remove('flex');
+        }
+
+        async function loadLeaderboard() {
+            if (!isAppsScriptConfigured()) {
+                leaderboardContent.innerHTML = `
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center text-sm text-amber-800">
+                        <p class="text-2xl mb-1">🔗</p>
+                        <p class="font-bold">Database Google Sheets Belum Terhubung</p>
+                        <p class="text-xs mt-1 text-amber-700">Tempelkan URL Aplikasi Web Apps Script Anda ke variabel <code>APPS_SCRIPT_URL</code> di dalam file <code>index.html</code> untuk mengaktifkan Papan Peringkat Sekolah.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            leaderboardContent.innerHTML = `
+                <div class="py-10 text-center text-slate-500 font-bold text-sm">
+                    <div class="text-3xl mb-2 animate-bounce">🏆</div>
+                    Memuat data juara dari sekolah...
+                </div>
+            `;
+
+            try {
+                const res = await fetch(APPS_SCRIPT_URL);
+                const json = await res.json();
+
+                if (json.status !== 'success' || !Array.isArray(json.data)) {
+                    throw new Error('Format data tidak sesuai');
+                }
+
+                if (json.data.length === 0) {
+                    leaderboardContent.innerHTML = `
+                        <div class="py-10 text-center text-slate-500 font-bold text-sm">
+                            <div class="text-3xl mb-2">🏗️</div>
+                            Belum ada skor tercatat.<br>Jadilah juara pertama hari ini!
+                        </div>
+                    `;
+                    return;
+                }
+
+                const medals = ['🥇', '🥈', '🥉'];
+                leaderboardContent.innerHTML = json.data.map((item, idx) => {
+                    const rankBadge = idx < 3
+                        ? `<span class="text-2xl leading-none">${medals[idx]}</span>`
+                        : `<span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-display font-bold text-sm flex items-center justify-center">${idx + 1}</span>`;
+
+                    const rowBg = idx === 0
+                        ? 'bg-gradient-to-r from-amber-50 to-yellow-100 border-amber-300'
+                        : 'bg-white border-slate-200';
+
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-2xl border-2 ${rowBg} shadow-sm">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-8 flex justify-center shrink-0">${rankBadge}</div>
+                                <div class="text-left truncate">
+                                    <p class="font-display font-bold text-slate-800 text-base truncate">${escapeHtml(item.nama)}</p>
+                                    <p class="text-[11px] font-bold text-slate-500">Kelas ${escapeHtml(item.kelas)} • ${escapeHtml(item.mode)} • 🎯 ${item.akurasi}%</p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0 ml-2">
+                                <span class="inline-block bg-blue-600 text-white font-display font-bold text-sm px-3 py-1 rounded-xl shadow-sm">
+                                    ${item.tinggi} m
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                leaderboardContent.innerHTML = `
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center text-sm text-rose-700 font-bold">
+                        <p class="text-2xl mb-1">⚠️</p>
+                        Gagal memuat papan peringkat.<br>
+                        <span class="text-xs font-semibold">Pastikan koneksi internet aktif dan izin Apps Script sudah disetel ke "Siapa saja" (Anyone).</span>
+                    </div>
+                `;
+            }
+        }
+
+        /* =====================================================================
+           AUDIO SINTETIS (WEB AUDIO API)
            ===================================================================== */
         function ensureAudio() {
             if (!soundEnabled) return null;
@@ -571,9 +804,9 @@
             modes.forEach(m => {
                 const btn = document.getElementById(`mode-${m}`);
                 if (m === mode) {
-                    btn.className = 'mode-btn py-2.5 px-2 rounded-2xl border-2 border-blue-500 bg-blue-50 text-blue-700 font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 shadow-sm scale-[1.02] cursor-pointer';
+                    btn.className = 'mode-btn py-2 px-2 rounded-2xl border-2 border-blue-500 bg-blue-50 text-blue-700 font-bold text-xs sm:text-sm transition-all flex flex-col items-center justify-center gap-0.5 shadow-sm scale-[1.02] cursor-pointer';
                 } else {
-                    btn.className = 'mode-btn py-2.5 px-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-blue-300 font-bold text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer';
+                    btn.className = 'mode-btn py-2 px-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-blue-300 font-bold text-xs sm:text-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer';
                 }
             });
         }
@@ -601,7 +834,6 @@
                 op = Math.random() < 0.52 ? 'add' : 'mul';
             }
 
-            // Kesulitan bertambah bertahap namun tetap ramah anak SD
             const tier = Math.min(3, Math.floor(heightMeters / 6));
             let a, b, answer, symbol;
 
@@ -665,7 +897,6 @@
             const minX = Math.max(12, anchorCenterX - width / 2 - travelMargin);
             const maxX = Math.min(canvasW - width - 12, anchorCenterX - width / 2 + travelMargin);
 
-            // Makin tinggi menara, makin cepat gerakan baloknya
             const speed = Math.min(480, 135 + heightMeters * 15);
             const startFromLeft = heightMeters % 2 === 0;
 
@@ -686,6 +917,10 @@
         }
 
         function startGame() {
+            // Simpan nama & kelas siswa di localStorage agar tidak perlu mengetik ulang
+            localStorage.setItem(STORAGE_KEY_NAME, playerNameInput.value.trim());
+            localStorage.setItem(STORAGE_KEY_CLASS, playerClassInput.value.trim());
+
             ensureAudio();
             gameState = 'PLAYING';
             heightMeters = 0;
@@ -711,6 +946,7 @@
             homeScreen.classList.add('hidden');
             gameOverScreen.classList.add('hidden');
             gameOverScreen.classList.remove('flex');
+            closeLeaderboard();
             gameHud.classList.remove('hidden');
             gameHud.classList.add('flex');
 
@@ -842,10 +1078,6 @@
             }
         }
 
-        /**
-         * Jawaban BENAR: Balok berhenti tepat di posisinya saat Enter ditekan.
-         * Bagian yang melewati tepi kiri/kanan tumpuan langsung terpotong jatuh!
-         */
         function handleCorrectAnswer() {
             correctAnswers++;
             correctStreak++;
@@ -860,7 +1092,6 @@
             const overlapRight = Math.min(blockRight, supportRight);
             const overlapWidth = overlapRight - overlapLeft;
 
-            // Kasus 1: Balok meleset total (tidak mengenai tumpuan sama sekali)
             if (overlapWidth <= 0) {
                 playSoundWrong();
                 screenShake = 12;
@@ -897,7 +1128,6 @@
                 return;
             }
 
-            // Kasus 2: Cek apakah pas sempurna (selisih <= PERFECT_TOLERANCE)
             const deltaX = Math.abs(blockLeft - supportLeft);
             let placedX = overlapLeft;
             let placedWidth = overlapWidth;
@@ -908,7 +1138,6 @@
                 placedWidth = movingBlock.width;
                 isPerfect = true;
             } else {
-                // Potong bagian kiri yang menggantung jika ada
                 if (blockLeft < supportLeft) {
                     const overhangW = supportLeft - blockLeft;
                     fallingPieces.push({
@@ -924,7 +1153,6 @@
                         alpha: 1
                     });
                 }
-                // Potong bagian kanan yang menggantung jika ada
                 if (blockRight > supportRight) {
                     const overhangW = blockRight - supportRight;
                     fallingPieces.push({
@@ -942,7 +1170,6 @@
                 }
             }
 
-            // Pasang balok ke menara
             stackedBlocks.push({
                 x: placedX,
                 y: movingBlock.y,
@@ -955,7 +1182,6 @@
 
             heightMeters++;
 
-            // Cek pemecahan rekor
             if (heightMeters > bestScore) {
                 bestScore = heightMeters;
                 localStorage.setItem(STORAGE_KEY_BEST, String(bestScore));
@@ -966,7 +1192,6 @@
                 }
             }
 
-            // Efek suara, partikel & teks melayang
             playSoundPlace(isPerfect);
             spawnParticles(placedX + placedWidth / 2, movingBlock.y + BLOCK_HEIGHT / 2, movingBlock.color.main, isPerfect ? 22 : 12);
 
@@ -997,12 +1222,10 @@
                 }
             }
 
-            // Naikkan kamera mengikuti ketinggian menara
             if (heightMeters >= 4) {
                 targetCameraY = (heightMeters - 3) * BLOCK_HEIGHT;
             }
 
-            // Jika sisa lebar balok yang terpasang terlalu sempit -> Game Over
             if (placedWidth <= baseBlockWidth * MIN_BLOCK_RATIO) {
                 movingBlock = null;
                 updateHud();
@@ -1018,9 +1241,6 @@
             resetQuestionTimer();
         }
 
-        /**
-         * Jawaban SALAH atau WAKTU HABIS: Ukuran balok terpotong mengecil & potongan jatuh ke bawah!
-         */
         function handleWrongAnswer(isTimeout = false) {
             correctStreak = 0;
             playSoundWrong();
@@ -1132,6 +1352,9 @@
             gameHud.classList.remove('flex');
             gameOverScreen.classList.remove('hidden');
             gameOverScreen.classList.add('flex');
+
+            // Otomatis kirim skor ke Google Sheets
+            saveScoreToGoogleSheets(heightMeters, acc);
         }
 
         /* =====================================================================
@@ -1143,15 +1366,12 @@
         }
 
         function update(dt) {
-            // Kamera naik/turun mulus
             cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 6);
 
-            // Redam getaran layar
             if (screenShake > 0) {
                 screenShake = Math.max(0, screenShake - dt * 32);
             }
 
-            // Gerakkan awan
             clouds.forEach(c => {
                 c.x += c.speed * dt;
                 if (c.x - 100 > canvasW) {
@@ -1160,7 +1380,6 @@
                 }
             });
 
-            // Gerakkan balok aktif & hitung mundur timer 10 detik
             if (gameState === 'PLAYING' && movingBlock) {
                 movingBlock.x += movingBlock.vx * dt;
                 if (movingBlock.x >= movingBlock.maxX) {
@@ -1186,19 +1405,17 @@
                 }
             }
 
-            // Animasi membal balok yang baru dipasang
             stackedBlocks.forEach(b => {
                 if (b.squash > 0) {
                     b.squash = Math.max(0, b.squash - dt * 5);
                 }
             });
 
-            // Update potongan balok yang jatuh
             for (let i = fallingPieces.length - 1; i >= 0; i--) {
                 const p = fallingPieces[i];
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
-                p.vy -= 720 * dt; // gravitasi ke bawah (worldY ke atas)
+                p.vy -= 720 * dt;
                 p.rot += p.vRot * dt;
                 p.alpha -= dt * 0.85;
                 if (p.alpha <= 0) {
@@ -1206,7 +1423,6 @@
                 }
             }
 
-            // Update partikel bintang/konfeti
             for (let i = particles.length - 1; i >= 0; i--) {
                 const pt = particles[i];
                 pt.x += pt.vx * dt;
@@ -1219,7 +1435,6 @@
                 }
             }
 
-            // Update teks melayang
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
                 ft.y += ft.vy * dt;
@@ -1242,17 +1457,16 @@
         }
 
         function drawSky() {
-            // Transisi warna langit seiring ketinggian menara (Pagi -> Sore -> Senja -> Malam)
             const progress = Math.min(1, heightMeters / 30);
             const topStops = [
-                [56, 189, 248],   // Biru cerah
-                [99, 102, 241],   // Senja indigo
-                [15, 23, 42]      // Malam luar angkasa
+                [56, 189, 248],
+                [99, 102, 241],
+                [15, 23, 42]
             ];
             const botStops = [
-                [186, 230, 253],  // Biru muda
-                [253, 186, 116],  // Oranye sore
-                [49, 46, 129]     // Ungu malam
+                [186, 230, 253],
+                [253, 186, 116],
+                [49, 46, 129]
             ];
 
             let topCol, botCol;
@@ -1272,7 +1486,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, canvasW, canvasH);
 
-            // Bintang muncul saat menara makin tinggi
             if (progress > 0.35) {
                 const starAlpha = Math.min(1, (progress - 0.35) / 0.45);
                 stars.forEach(s => {
@@ -1284,7 +1497,6 @@
                 });
             }
 
-            // Gambar awan lembut
             const cloudFade = Math.max(0.15, 1 - progress * 0.85);
             clouds.forEach(c => {
                 ctx.save();
@@ -1326,22 +1538,18 @@
             ctx.scale(scaleX, scaleY);
             ctx.translate(-cx, -cy);
 
-            // Bayangan tipis bawah
             ctx.fillStyle = color.dark;
             drawRoundedRect(x, screenY, w, h, 8);
             ctx.fill();
 
-            // Badan utama balok
             ctx.fillStyle = color.main;
             drawRoundedRect(x, screenY, w, h - 5, 8);
             ctx.fill();
 
-            // Kilau atas balok
             ctx.fillStyle = color.light;
             drawRoundedRect(x + 5, screenY + 4, Math.max(0, w - 10), 7, 4);
             ctx.fill();
 
-            // Label ketinggian meter di dalam balok
             if (label && w >= 48) {
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
                 ctx.font = '700 13px Fredoka, sans-serif';
@@ -1356,15 +1564,12 @@
             const groundY = worldToScreenY(0);
 
             if (groundY < canvasH + 100) {
-                // Rumput hijau ceria
                 ctx.fillStyle = '#22c55e';
                 ctx.fillRect(0, groundY, canvasW, canvasH - groundY + 120);
 
-                // Garis rumput atas lebih terang
                 ctx.fillStyle = '#4ade80';
                 ctx.fillRect(0, groundY, canvasW, 14);
 
-                // Pondasi utama menara
                 const fx = foundationBounds.x;
                 const fw = foundationBounds.width;
                 ctx.fillStyle = '#475569';
@@ -1423,20 +1628,17 @@
             drawRecordLine();
             drawGroundAndFoundation();
 
-            // Gambar seluruh balok yang sudah tersusun
             stackedBlocks.forEach(b => {
                 const sy = worldToScreenY(b.y + b.height);
                 if (sy > canvasH + 50 || sy + b.height < -50) return;
                 drawBlock(b.x, sy, b.width, b.height, b.color, `${b.meter}m`, b.squash);
             });
 
-            // Gambar balok yang sedang bergerak
             if (movingBlock) {
                 const sy = worldToScreenY(movingBlock.y + movingBlock.height);
                 drawBlock(movingBlock.x, sy, movingBlock.width, movingBlock.height, movingBlock.color, '?');
             }
 
-            // Gambar potongan balok yang jatuh
             fallingPieces.forEach(p => {
                 const sy = worldToScreenY(p.y + p.height);
                 ctx.save();
@@ -1449,7 +1651,6 @@
                 ctx.restore();
             });
 
-            // Gambar partikel
             particles.forEach(pt => {
                 const sy = worldToScreenY(pt.y);
                 ctx.save();
@@ -1461,7 +1662,6 @@
                 ctx.restore();
             });
 
-            // Gambar teks melayang
             floatingTexts.forEach(ft => {
                 const sy = worldToScreenY(ft.y);
                 ctx.save();
@@ -1492,7 +1692,6 @@
         // --- Event Listener Global ---
         window.addEventListener('resize', resizeCanvas);
 
-        // Pastikan input tetap fokus saat mengetik angka selama permainan berlangsung
         window.addEventListener('keydown', (e) => {
             if (gameState === 'PLAYING' && document.activeElement !== answerInput) {
                 if ((e.key >= '0' && e.key <= '9') || e.key === 'Backspace') {
@@ -1500,6 +1699,10 @@
                 }
             }
         });
+
+        // Muat nama & kelas terakhir yang pernah diketik
+        playerNameInput.value = localStorage.getItem(STORAGE_KEY_NAME) || '';
+        playerClassInput.value = localStorage.getItem(STORAGE_KEY_CLASS) || '';
 
         // Mulai inisialisasi awal
         resizeCanvas();
